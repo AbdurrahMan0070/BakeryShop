@@ -541,7 +541,7 @@ function ProductCard({
         </div>
 
         {/* Price — prominent */}
-        <p className="text-[15px] font-extrabold text-[hsl(var(--primary))] tracking-tight leading-none font-display">
+        <p className="text-[15px] font-extrabold text-[hsl(var(--primary))] tracking-tight leading-none">
           {formatCurrency(product.sellingPrice)}
         </p>
 

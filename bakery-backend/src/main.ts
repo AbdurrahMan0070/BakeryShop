@@ -15,6 +15,11 @@ async function bootstrap() {
 
   const app = await NestFactory.create(AppModule);
 
+  app.use((_req: unknown, res: { setHeader: (k: string, v: string) => void }, next: () => void) => {
+    res.setHeader('X-Powered-By-Creator', 'Abdurrahman Shaikh');
+    next();
+  });
+
   const allowedOrigins = [
     'http://localhost:5173',
     'http://127.0.0.1:5173',

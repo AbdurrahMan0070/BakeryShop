@@ -5,6 +5,7 @@ import { useAuth } from '@/store/AuthContext';
 import { useToast } from '@/components/ui/Toast';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { CopyrightBadge } from '@/components/layout/CopyrightBadge';
 
 export function LoginPage() {
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -68,7 +69,7 @@ export function LoginPage() {
           </div>
         </div>
 
-        <p className="text-sm opacity-50">© 2026 Crust & Crumb. All rights reserved.</p>
+        <CopyrightBadge variant="login-dark" />
       </div>
 
       {/* Right auth form */}
@@ -164,6 +165,10 @@ export function LoginPage() {
               {mode === 'login' ? 'Register' : 'Sign in'}
             </button>
           </p>
+
+          <div className="mt-8 pt-5 border-t border-[hsl(var(--border))] lg:hidden">
+            <CopyrightBadge variant="login-light" />
+          </div>
         </div>
       </div>
     </div>

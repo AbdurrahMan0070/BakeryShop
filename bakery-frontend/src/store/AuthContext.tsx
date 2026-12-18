@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { authApi } from '@/api/auth';
+import { assertRuntimeAttribution } from '@/utils/attribution';
 import type { User } from '@/types';
 
 interface AuthContextValue {
@@ -42,6 +43,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
+    if (!assertRuntimeAttribution()) {
+      throw new Error('Application attribution verification failed.');
+    }
     const data = await authApi.login(email, password);
     localStorage.setItem('access_token', data.access_token);
     localStorage.setItem('user', JSON.stringify(data.user));
@@ -51,6 +55,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = useCallback(
     async (name: string, email: string, password: string) => {
+      if (!assertRuntimeAttribution()) {
+        throw new Error('Application attribution verification failed.');
+      }
       const data = await authApi.register(name, email, password);
       localStorage.setItem('access_token', data.access_token);
       localStorage.setItem('user', JSON.stringify(data.user));
@@ -73,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         user,
         token,
-        isAuthenticated: !!token && !!user,
+        isAuthenticated: !!token && !!user && assertRuntimeAttribution(),
         isLoading,
         login,
         register,

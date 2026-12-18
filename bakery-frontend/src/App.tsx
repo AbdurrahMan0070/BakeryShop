@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
+  useLocation,
 } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from '@/store/AuthContext';
@@ -18,6 +20,7 @@ import { SalesPage } from '@/pages/SalesPage';
 import { ReportsPage } from '@/pages/ReportsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { Spinner } from '@/components/ui/Spinner';
+import { getSealedCreator, getSealedYear } from '@/utils/attribution';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -46,11 +49,46 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function BrandGuard() {
+  const location = useLocation();
+  const { isLoading } = useAuth();
+
+  useEffect(() => {
+    if (isLoading) return;
+    const frame = requestAnimationFrame(() => {
+      const seals = Array.from(document.querySelectorAll('[data-brand-seal="true"]'));
+      const fallbackId = 'bt-brand-fallback';
+      let fallback = document.getElementById(fallbackId);
+      const hasPrimarySeal = seals.some((el) => el.id !== fallbackId);
+
+      if (!hasPrimarySeal) {
+        if (!fallback) {
+          fallback = document.createElement('div');
+          fallback.id = fallbackId;
+          fallback.setAttribute('data-brand-seal', 'true');
+          fallback.textContent = `© ${getSealedYear()} · ${getSealedCreator()}`;
+          fallback.style.cssText =
+            'position:fixed;bottom:10px;left:12px;z-index:9999;padding:4px 10px;border-radius:9999px;font-size:11px;font-weight:600;background:rgba(24,20,17,0.85);color:#fff;pointer-events:none;backdrop-filter:blur(6px);';
+          document.body.appendChild(fallback);
+        }
+      } else if (fallback) {
+        fallback.remove();
+      }
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, isLoading]);
+
+  return null;
+}
+
 function AppRoutes() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <Routes>
+    <>
+      <BrandGuard />
+      <Routes>
       <Route
         path="/login"
         element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginPage />}
@@ -72,6 +110,7 @@ function AppRoutes() {
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
+    </>
   );
 }
 

@@ -147,6 +147,12 @@ export class SalesService {
         size: [pageWidth, pageHeight],
         margin,
         autoFirstPage: true,
+        info: {
+          Title: `Receipt #${String(sale.id).padStart(4, '0')}`,
+          Author: 'Abdurrahman Shaikh',
+          Creator: 'BakeTrack POS — Abdurrahman Shaikh',
+          Producer: 'BakeTrack by Abdurrahman Shaikh',
+        },
       });
 
       const buffers: Buffer[] = [];

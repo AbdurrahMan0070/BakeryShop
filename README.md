@@ -2,7 +2,7 @@
 
 A comprehensive full-stack web application designed to streamline bakery operations with an intuitive interface for managing products, processing orders, tracking inventory, and analyzing business performance.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-amber.svg)
 ![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)
 
@@ -324,15 +324,17 @@ Contributions are welcome! Here's how you can help:
 
 ---
 
-## 📝 License
+## 📝 Copyright & License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+© 2026 **Abdurrahman Shaikh**. All Rights Reserved.
+
+This software and its source code are the exclusive intellectual property of **Abdurrahman Shaikh** (see `LICENSE` file for details). Unauthorized copying, rebranding, redistribution, or claiming authorship of this work is strictly prohibited.
 
 ---
 
 ## 👨‍💻 Author
 
-**Abdurrahman**
+**Abdurrahman Shaikh**
 - GitHub: [@AbdurrahMan0070](https://github.com/AbdurrahMan0070)
 
 ---

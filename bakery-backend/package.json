@@ -1,8 +1,8 @@
 {
   "name": "bakery-backend",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "BakeTrack Bakery Management & POS Backend",
+  "author": "Abdurrahman Shaikh",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useState } from 'react';
+import { CopyrightBadge } from './CopyrightBadge';
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -70,6 +71,11 @@ export function Sidebar() {
           </NavLink>
         ))}
       </nav>
+
+      {/* Attribution footer */}
+      <div className="mt-auto border-t border-[hsl(var(--sidebar-border))] px-3 py-3">
+        <CopyrightBadge variant="sidebar" collapsed={collapsed} />
+      </div>
 
       {/* Collapse toggle */}
       <button

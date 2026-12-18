@@ -29,3 +29,6 @@ Thumbs.db
 .idea/
 .windsurf/
 .claude/
+
+.vercel
+.env*

@@ -56,6 +56,7 @@ async function bootstrapServerless() {
 }
 
 export default async function handler(req: Request, res: Response) {
+  res.setHeader('X-Powered-By-Creator', 'Abdurrahman Shaikh');
   try {
     const expressServer = await bootstrapServerless();
     expressServer(req, res);
